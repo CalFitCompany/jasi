@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cal.Fit — Saúde que Transforma</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body class="dark">
+
+<canvas id="particlesCanvas"></canvas>
+
+<header class="topbar glass">
+  <div class="brand">
+    <div class="logo-mark">CF</div>
+    <div class="brand-text"><h1>Cal.Fit</h1><p>Saúde que transforma</p></div>
+  </div>
+  <nav class="nav">
+    <a href="#inicio">Início</a>
+    <a href="#programas">Planos</a>
+    <a href="#avaliacao">Avaliação</a>
+    <a href="#historico">Painel</a>
+    <button id="loginBtn" class="btn ghost">Login</button>
+  </nav>
+</header>
+
+<main>
+<section id="inicio" class="hero glass animated fadeInUp">
+  <div class="hero-left">
+    <h2>Transforme seu corpo, sua mente e sua rotina — sem enrolação.</h2>
+    <p class="lead">Planos modernos, acompanhamento real e ferramentas que mostram seu progresso.</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="discoverBtn">Começar</button>
+      <button class="btn outline" id="scrollToPlans">Ver planos</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="card-3d pulse animated bounceIn">
+      <div class="card-face">
+        <h4>Cal.Fit</h4>
+        <p>Seu resumo semanal</p>
+        <div class="stat"><span>+8%</span><small>Força</small></div>
+        <div class="stat"><span>-3kg</span><small>Esta semana</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programas" class="section">
+  <h3 class="animated fadeIn">Planos Profissionais</h3>
+  <div class="plans-grid">
+    <article class="plan glass animated fadeInUp" data-plan="FitStart" data-price="69.90">
+      <div class="plan-head"><h4>Bronze</h4><span class="tag">R$69,90/mês</span></div>
+      <p>Iniciação com treinos guiados e cardápio prático.</p>
+      <ul>
+        <li>Programas semanais</li>
+        <li>Receitas práticas</li>
+        <li>Suporte via chat</li>
+      </ul>
+      <div class="plan-actions"><button class="btn secondary planBtn">Assinar</button></div>
+    </article>
+
+    <article class="plan glass animated fadeInUp" data-plan="CalBurn" data-price="97.90">
+      <div class="plan-head"><h4>Prata</h4><span class="tag">R$97,90/mês</span></div>
+      <p>Treinos intensos e nutrição focada em resultados.</p>
+      <ul>
+        <li>Planos personalizados</li>
+        <li>Suporte nutricional</li>
+        <li>Avaliações mensais</li>
+      </ul>
+      <div class="plan-actions"><button class="btn secondary planBtn">Assinar</button></div>
+    </article>
+
+    <article class="plan premium glass animated fadeInUp" data-plan="MindFit" data-price="149.90">
+      <div class="plan-head"><h4>Ouro</h4><span class="tag">R$149,90/mês</span></div>
+      <p>Suporte completo: treinador, nutricionista e acompanhamento psicológico.</p>
+      <ul>
+        <li>Consultoria 1:1</li>
+        <li>Avaliação contínua</li>
+        <li>Planos de longo prazo</li>
+      </ul>
+      <div class="plan-actions"><button class="btn primary planBtn">Assinar</button></div>
+    </article>
+  </div>
+
+  <div class="testimonials">
+    <article class="testimonial glass animated fadeInUp"><img src="https://i.pravatar.cc/100?img=47" alt="avatar"><p>“Perdi 11 kg em 3 meses — o método é claro e sustentável.”</p><h5>— Marina S.</h5></article>
+    <article class="testimonial glass animated fadeInUp"><img src="https://i.pravatar.cc/100?img=12" alt="avatar"><p>“Treinos intensos e acompanhamento real. Recomendo.”</p><h5>— Carlos M.</h5></article>
+    <article class="testimonial glass animated fadeInUp"><img src="https://i.pravatar.cc/100?img=5" alt="avatar"><p>“Suporte humano e tecnologia juntos — resultado consistente.”</p><h5>— Júlia R.</h5></article>
+  </div>
+</section>
+
+<section id="avaliacao" class="section">
+  <h3 class="animated fadeIn">Avalie seu Progresso</h3>
+  <div class="card form-card glass animated fadeInUp">
+    <form id="formAvaliacao" class="form-grid">
+      <label>Data<input type="date" id="data" required></label>
+      <label>Peso (kg)<input type="number" id="peso" step="0.1" required></label>
+      <label>Altura (cm)<input type="number" id="altura" step="0.1" required></label>
+      <label>Observações<textarea id="observacoes" rows="2"></textarea></label>
+      <div class="form-actions"><button class="btn primary" type="submit">Salvar avaliação</button></div>
+    </form>
+  </div>
+  <div class="table-wrap glass animated fadeInUp">
+    <table id="historicoTabela">
+      <thead><tr><th>Data</th><th>Peso</th><th>Altura</th><th>IMC</th><th>Obs</th><th>Ações</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="historico" class="section">
+  <h3 class="animated fadeIn">Seu Painel</h3>
+  <div class="profile glass animated fadeInUp">
+    <img id="profilePicDisplay" class="profile-pic" src="" alt="Foto" style="display:none">
+    <div><h4 id="welcomeUser"></h4><small id="userPlan"></small></div>
+  </div>
+  <div class="charts animated fadeInUp">
+    <canvas id="graficoProgresso"></canvas>
+    <canvas id="graficoIMC"></canvas>
+  </div>
+</section>
+
+<section id="planos" class="section">
+  <h3 class="animated fadeIn">Pagamento</h3>
+  <p class="muted">Links do Mercado Pago serão inseridos futuramente. Por enquanto, simulação elegante.</p>
+  <div style="text-align:center;margin-top:12px"><button class="btn outline" id="simulatePayment">Simular pagamento</button></div>
+</section>
+
+</main>
+
+<footer class="footer glass">
+  <div>© 2025 Cal.Fit</div>
+  <div class="muted">Profissional • Seguro • Eficaz</div>
+</footer>
+
+<!-- LOGIN / REGISTER MODAL -->
+<div id="loginModal" class="modal animated fadeIn">
+  <div class="modal-inner glass">
+    <button class="close" id="closeLogin">&times;</button>
+    <div class="modal-tabs">
+      <button id="tabLogin" class="tab active">Entrar</button>
+      <button id="tabRegister" class="tab">Criar conta</button>
+    </div>
+    <form id="formLogin">
+      <label>Email<input type="email" id="emailLogin" required></label>
+      <label>Senha<input type="password" id="senhaLogin" required></label>
+      <div class="modal-actions"><button class="btn primary" type="submit">Entrar</button></div>
+    </form>
+    <form id="formRegister" style="display:none" enctype="multipart/form-data">
+      <label>Nome<input type="text" id="nomeReg" required></label>
+      <label>Email<input type="email" id="emailReg" required></label>
+      <label>Senha<input type="password" id="senhaReg" required></label>
+      <label>Foto<input type="file" id="fotoReg" accept="image/*"></label>
+      <div class="modal-actions"><button class="btn primary" type="submit">Criar conta</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL (simulação elegante) -->
+<div id="payModal" class="modal animated fadeIn">
+  <div class="modal-inner glass">
+    <button class="close" id="closePay">&times;</button>
+    <h3 id="payTitle">Assinar Plano</h3>
+    <p id="payDesc"></p>
+    <div style="text-align:right;margin-top:12px">
+      <button class="btn outline" id="cancelPay">Cancelar</button>
+      <button class="btn primary" id="confirmPay">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script src="particles.js" defer></script>
+
+</body>
+</html>

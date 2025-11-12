@@ -1,0 +1,1 @@
+// Código de partículas animadas verde/branco placeholder
